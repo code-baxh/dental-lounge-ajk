@@ -842,7 +842,7 @@ export const SERVICES: Service[] = [
     h1: "Children's Dentistry in Mirpur, AJK",
     metaTitle: "Children's Dentist in Mirpur AJK | Kids' Dental Care",
     metaDescription:
-      "Gentle check-ups, fluoride, sealants and fillings for kids in Mirpur, Azad Kashmir, from the first tooth. After-school visits until 9pm. Call +92 345 308 1698.",
+      "Gentle check-ups, fluoride, sealants and fillings for kids in Mirpur AJK, from the first tooth. After-school visits until 9pm. Call +92 345 308 1698.",
     short:
       "Gentle check-ups, fluoride varnish, fissure sealants, fillings and milk-tooth care for kids, from the first tooth onwards.",
     image: "children",

@@ -452,7 +452,7 @@ export const GUIDES: Guide[] = [
     h1: "Paan, Chhaliya and Gutka: What They Do To Your Mouth",
     metaTitle: "Paan, Chhaliya & Gutka: Oral Health Risks | Guide",
     metaDescription:
-      "What areca nut, paan and gutka do to teeth, gums and the mouth lining: early signs of submucous fibrosis and oral cancer, and where to get screened in Mirpur AJK.",
+      "What areca nut, paan and gutka do to teeth, gums and the mouth lining: early signs of submucous fibrosis and oral cancer, and screening in Mirpur AJK.",
     excerpt:
       "Pakistan has among the highest oral cancer rates in the world, and areca nut is the main reason. What to look for, and why a two-minute check at every dental visit matters more than anything else we do.",
     datePublished: "2026-08-10",
@@ -692,7 +692,7 @@ export const GUIDES: Guide[] = [
     h1: "Replacing a Missing Tooth: Implant, Bridge or Denture?",
     metaTitle: "Implant vs Bridge vs Denture | Missing Tooth Mirpur AJK",
     metaDescription:
-      "The three ways to replace a missing tooth compared: cost, how long each lasts, how many visits, and what happens to the teeth either side if you leave the gap.",
+      "Implant, bridge or denture for a missing tooth: cost, how long each lasts, how many visits, and what happens to the teeth either side if you leave the gap.",
     excerpt:
       "A gap at the back is easy to live with and expensive to ignore. What an implant, a bridge and a denture each actually involve, what they cost in Pakistan, and how to choose between them.",
     datePublished: "2026-09-21",
@@ -960,7 +960,7 @@ export const GUIDES: Guide[] = [
     h1: "Why Your Gums Bleed When You Brush",
     metaTitle: "Bleeding Gums & Gum Disease | Dentist Mirpur AJK",
     metaDescription:
-      "Bleeding gums are not normal and not caused by brushing too hard. What gingivitis and periodontitis are, which stage can still be reversed, and when to be seen.",
+      "Bleeding gums are not normal and not caused by brushing too hard. What gingivitis and periodontitis are, which stage can be reversed, and when to be seen.",
     excerpt:
       "Gum disease is the most common reason adults lose teeth, and it is painless until late. The early stage reverses completely and the later stage does not, which is why the difference matters.",
     datePublished: "2026-09-21",
