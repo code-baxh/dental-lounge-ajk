@@ -135,12 +135,20 @@ export const SERVICES: Service[] = [
     h1: "Dental Implants in Mirpur, AJK",
     metaTitle: "Dental Implants in Mirpur AJK | The Dental Lounge",
     metaDescription:
-      "Dental implants in Mirpur AJK: PKR 80,000 to 200,000 per tooth, for one tooth, several or a full arch. Open till 9pm, 7 days. +92 345 308 1698.",
+      "Dental implants in Mirpur AJK: PKR 80,000 to 200,000 per tooth, crown included. One tooth, several or a full arch. Open till 9pm. +92 345 308 1698.",
     short:
       "A titanium root placed in the jaw and topped with a crown. It is the closest replacement there is to a natural tooth.",
     image: "implants",
     duration: "Placement 45–60 minutes; 3–6 months total including healing",
-    price: { low: 80000, high: 200000, unit: "per tooth", source: "clinic", note: CLINIC_PRICE_NOTE },
+    price: {
+      low: 80000,
+      high: 200000,
+      unit: "per tooth",
+      source: "clinic",
+      // Crown confirmed as included by Dr. Jalal (Dec 2026).
+      detail: "The crown on top of the implant is included.",
+      note: CLINIC_PRICE_NOTE,
+    },
     intro: [
       "An implant replaces the root of a missing tooth, not just the visible part. A titanium post is placed into the jawbone, the bone fuses to it over a few months, and a crown is fixed on top. Once it has healed you brush it, chew on it and forget about it.",
       "The reason implants are worth the cost is what happens without one. When a tooth is lost, the bone that used to support it starts to shrink, the teeth either side drift into the gap, and the opposing tooth over-erupts. An implant is the only replacement that loads the bone and stops that process.",
@@ -175,7 +183,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much do dental implants cost in Pakistan?",
-        a: "At The Dental Lounge a single implant costs PKR 80,000 to 200,000 per tooth, the same range clinics publish across Pakistan. The implant brand and any bone grafting account for most of the difference. We quote per case after X-rays, and we will tell you if a bridge would serve you better for less.",
+        a: "At The Dental Lounge a single implant costs PKR 80,000 to 200,000 per tooth, and that includes the crown fitted on top. It is the same range clinics publish across Pakistan. The implant brand and any bone grafting account for most of the difference. We quote per case after X-rays, and we will tell you if a bridge would serve you better for less.",
       },
       {
         q: "How long do implants last?",

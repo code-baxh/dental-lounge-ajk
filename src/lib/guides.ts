@@ -95,7 +95,7 @@ export const GUIDES: Guide[] = [
           ["Root canal", "7,000 – 25,000", "8,000 – 15,000", "Front tooth (1 canal) vs molar (3–4 canals)"],
           ["Crown / cap", "15,000 – 60,000", "5,000 – 45,000", "Metal or porcelain-fused-to-metal vs zirconia or all-ceramic"],
           ["Tooth extraction", "2,000 – 10,000", "3,000 simple, with X-rays; 5,000 wisdom tooth; 10,000 – 20,000 surgical", "Simple vs surgical or impacted wisdom tooth"],
-          ["Dental implant (per tooth)", "80,000 – 200,000", "80,000 – 200,000", "Implant brand, and whether bone grafting is needed"],
+          ["Dental implant (per tooth)", "80,000 – 200,000", "80,000 – 200,000, crown included", "Implant brand, and whether bone grafting is needed"],
           ["Braces (full course)", "50,000 – 400,000+", "90,000 – 200,000; clear aligners 110,000 – 200,000", "Metal from 50,000, ceramic from 90,000, clear aligners from 150,000; case complexity"],
           ["Teeth whitening", "15,000 – 40,000", "18,000 – 35,000", "In-clinic session vs custom home trays"],
           ["Complete dentures", "25,000 – 80,000", "2,000 – 6,000 per tooth", "Materials and number of try-in stages"],
@@ -162,7 +162,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "What this means if you are in Mirpur" },
       {
         type: "p",
-        text: "At The Dental Lounge, a root canal is PKR 8,000 to 15,000 per tooth, scaling and polishing 6,000 to 10,000, and a composite filling 5,000 to 10,000. A simple extraction is 3,000 with X-rays included. Braces run from 90,000 to 200,000, and implants from 80,000 to 200,000 per tooth. Whatever the treatment, you get the price for your own case in writing before anything starts.",
+        text: "At The Dental Lounge, a root canal is PKR 8,000 to 15,000 per tooth, scaling and polishing 6,000 to 10,000, and a composite filling 5,000 to 10,000. A simple extraction is 3,000 with X-rays included. Braces run from 90,000 to 200,000, and implants from 80,000 to 200,000 per tooth with the crown included. Whatever the treatment, you get the price for your own case in writing before anything starts.",
       },
       {
         type: "p",
