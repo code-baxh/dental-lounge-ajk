@@ -137,6 +137,14 @@ export function practitionerSchema() {
       recognizedBy: { "@type": "CollegeOrUniversity", name: PRACTITIONER.alumniOf },
     });
   }
+  for (const c of PRACTITIONER.certifications) {
+    credentials.push({
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "certificate",
+      name: c.short,
+      description: c.about,
+    });
+  }
   // Only emitted once the clinic supplies a real number — never guessed.
   if (PRACTITIONER.pmdcNumber) {
     credentials.push({
@@ -154,9 +162,19 @@ export function practitionerSchema() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: PRACTITIONER.name,
+    honorificSuffix: PRACTITIONER.postNominals,
     jobTitle: PRACTITIONER.jobTitle,
+    description: PRACTITIONER.bio,
     hasOccupation: { "@type": "Occupation", name: "Dentist" },
-    knowsAbout: ["Dentistry", "Root canal treatment", "Dental implants", "Orthodontics"],
+    knowsAbout: [
+      "Dentistry",
+      "Root canal treatment",
+      "Endodontics",
+      "Aesthetic and restorative dentistry",
+      "Family dentistry",
+      "Dental implants",
+      "Orthodontics",
+    ],
     url: `${SITE_URL}/about`,
     image: `${SITE_URL}/jalal.jpeg`,
     worksFor: { "@id": CLINIC_ID },

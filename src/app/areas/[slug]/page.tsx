@@ -64,7 +64,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const faqs = [
     {
       q: `How far is The Dental Lounge from ${area.name}?`,
-      a: `The clinic is at Sardar Plaza, Fazal Chowk in New Mirpur City — approximately ${area.approxKm} km from ${area.name}, ${area.approxDrive} by road ${area.route}.`,
+      a: `The clinic is at Sardar Plaza, Fazal Chowk in New Mirpur City. It is approximately ${area.approxKm} km from ${area.name}, ${area.approxDrive} by road ${area.route}.`,
     },
     {
       q: `Do I need an appointment, or can I walk in from ${area.name}?`,
@@ -110,8 +110,18 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                 {area.district}
               </p>
               <h1 className="mb-6 text-balance font-display text-3xl font-bold leading-tight text-foreground md:text-5xl">
-                Dentist for {area.name} — The Dental Lounge, Mirpur
+                Dentist for {area.name} at The Dental Lounge, Mirpur
               </h1>
+              {/* Practical answer first: someone searching a town name wants
+                  to know how far, when and how to book before any history. */}
+              <p className="mb-4 text-lg font-medium leading-relaxed text-foreground">
+                The Dental Lounge is about {area.approxKm} km from {area.name}, {area.approxDrive} by
+                road {area.route}. We are open {BUSINESS.openingHours.human}. Call or WhatsApp{" "}
+                <a href={TEL_HREF} className="whitespace-nowrap text-primary underline underline-offset-2">
+                  {BUSINESS.phoneIntlDisplay}
+                </a>{" "}
+                and we will confirm a time and the likely cost before you set off.
+              </p>
               {area.intro.map((para) => (
                 <p key={para.slice(0, 40)} className="mb-4 text-lg leading-relaxed text-muted-foreground">
                   {para}

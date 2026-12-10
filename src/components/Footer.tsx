@@ -33,7 +33,7 @@ const Footer = () => {
             <div className="flex items-center gap-3">
               <Image
                 src={logo}
-                alt="The Dental Lounge logo — dental clinic in Mirpur, AJK"
+                alt="The Dental Lounge logo, dental clinic in Mirpur, AJK"
                 className="h-12 w-auto rounded-lg"
                 width={48}
                 height={48}
@@ -44,7 +44,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-sm leading-relaxed text-brand-foreground/80">
-              Dental clinic at Fazal Chowk in New Mirpur City, Azad Kashmir — serving Mirpur
+              Dental clinic at Fazal Chowk in New Mirpur City, Azad Kashmir, serving Mirpur
               District, Bhimber, Kotli, and Dina and Jhelum across the Punjab boundary.
             </p>
 
@@ -228,7 +228,7 @@ const Footer = () => {
           {PRACTITIONER.pmdcNumber && (
             <p className="mb-4 text-center text-xs text-brand-foreground/60">
               Dental services provided by {PRACTITIONER.name}
-              {PRACTITIONER.degree ? `, ${PRACTITIONER.degree}` : ""} · Registered with the Pakistan
+              {`, ${PRACTITIONER.postNominals}`} · Registered with the Pakistan
               Medical &amp; Dental Council, registration no. {PRACTITIONER.pmdcNumber}
             </p>
           )}

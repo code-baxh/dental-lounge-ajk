@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Languages, Quote } from "lucide-react";
+import { ArrowRight, Award, GraduationCap, Languages, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GOOGLE_REVIEW_QUOTES, PRACTITIONER } from "@/lib/site";
 import drJalal from "../../public/jalal.jpeg";
@@ -47,9 +47,8 @@ const MeetTheDentist = () => (
           >
             Meet {PRACTITIONER.name}
           </h2>
-          <p className="mb-6 text-sm font-medium uppercase tracking-wide text-muted-foreground">
-            {PRACTITIONER.jobTitle}
-            {PRACTITIONER.degree ? ` · ${PRACTITIONER.degree}` : ""}
+          <p className="mb-6 text-sm font-medium text-muted-foreground">
+            {PRACTITIONER.credentialLine}
           </p>
 
           <p className="mb-6 text-lg leading-relaxed text-muted-foreground">
@@ -63,6 +62,12 @@ const MeetTheDentist = () => (
               <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
               <span className="text-sm leading-snug text-foreground">
                 Trained at the {PRACTITIONER.alumniOf}
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Award className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              <span className="text-sm leading-snug text-foreground">
+                Certified in advanced endodontics and aesthetic restorative care
               </span>
             </li>
             <li className="flex items-start gap-3">

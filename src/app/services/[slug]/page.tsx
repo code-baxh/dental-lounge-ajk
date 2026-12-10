@@ -129,10 +129,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   {service.price && (
                     <div className="rounded-xl border border-border bg-card p-4">
                       <dt className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">
-                        Typical cost in Pakistan
+                        {service.price.source === "clinic" ? "Our price" : "Typical cost in Pakistan"}
                       </dt>
                       <dd className="text-sm font-semibold text-foreground">
                         {pkr(service.price.low)} – {pkr(service.price.high)}
+                        {service.price.unit ? ` ${service.price.unit}` : ""}
+                        {service.price.detail && (
+                          <span className="mt-1 block text-xs font-normal leading-relaxed text-muted-foreground">
+                            {service.price.detail}
+                          </span>
+                        )}
                       </dd>
                     </div>
                   )}
@@ -232,7 +238,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   A large share of our patients are back in Mirpur for a few weeks from Britain.
                   If that is you, tell us your travel dates at the very first appointment. Most
-                  treatment — including two-stage work like crowns — can be sequenced to finish
+                  treatment, including two-stage work like crowns, can be sequenced to finish
                   before you fly, but only if we know the deadline from the start. Call{" "}
                   <a href={TEL_HREF} className="font-medium text-primary underline underline-offset-2 hover:decoration-2">
                     {BUSINESS.phoneIntlDisplay}
@@ -256,7 +262,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         <FAQ
           faqs={service.faqs}
-          heading={`${service.name} in Mirpur — common questions`}
+          heading={`${service.name} in Mirpur: common questions`}
           intro="Straight answers to what patients ask us most about this treatment."
         />
 

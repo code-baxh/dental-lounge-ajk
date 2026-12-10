@@ -207,11 +207,33 @@ export const GOOGLE_REVIEW_QUOTES: GoogleReviewQuote[] = [
 export const PRACTITIONER = {
   name: "Dr. Jalal Aslam",
   jobTitle: "Dental Surgeon",
-  // TODO(clinic): replace with the real degree abbreviation and PMDC number.
-  // These are displayed publicly and must be accurate — a wrong registration
-  // number on a medical site is worse than none at all.
+  /**
+   * The degree alone. The schema credential names CMH Lahore as the awarding
+   * body, which is true of the BDS and of nothing else he holds.
+   */
   degree: "BDS",
-  pmdcNumber: "",
+  /** Letters after his name, as he gives them. Shown beside his name in bylines. */
+  postNominals: "BDS, RDS",
+  /** His full credential line, word for word as the clinic supplied it (Dec 2026). */
+  credentialLine: "BDS, RDS | C-Endo | C-Aesthetic & Restorative",
+  /**
+   * Post-graduate certifications: `short` is his own abbreviation, `about` is
+   * what his bio says it covers. The awarding body was not given, so the
+   * schema leaves it out rather than guess one.
+   */
+  certifications: [
+    { short: "C-Endo", about: "Advanced endodontics" },
+    { short: "C-Aesthetic & Restorative", about: "Aesthetic restorative care" },
+  ],
+  /** Supplied by the clinic, Dec 2026. Verbatim: change only with his say-so. */
+  bio: "Dr. Jalal Aslam is the founder of The Dental Lounge in Mirpur, where modern clinical precision meets a calm, patient-first atmosphere. Trained at CMH Lahore and certified in advanced endodontics and aesthetic restorative care, he specializes in pain-free root canal treatments, cosmetic smile enhancements, and comprehensive family dentistry. He believes a great dental visit starts with listening—ensuring every treatment plan is tailored to your comfort and long-term confidence.",
+  /**
+   * PMDC registration number, as supplied by the clinic (10 Dec 2026). Shown
+   * on the about page and in the footer, and emitted in the schema. It must
+   * stay exact: a wrong registration number on a medical site is worse than
+   * none at all.
+   */
+  pmdcNumber: "906753-05-D",
   alumniOf: "Institute of Dentistry, CMH Lahore Medical College",
   yearsPracticing: 2,
 } as const;
@@ -231,7 +253,7 @@ export const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "The Dental Lounge — Dentist in Mirpur, AJK",
+  alt: "The Dental Lounge, dentist in Mirpur AJK",
 } as const;
 
 /** Full postal address on one line — for footers and citation copy-paste. */

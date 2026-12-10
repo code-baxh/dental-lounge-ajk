@@ -9,7 +9,7 @@ import { BUSINESS } from "@/lib/site";
  */
 // No edge runtime: that would make this render on demand. Prerendered at
 // build time instead, so the image is a static file and costs nothing to serve.
-export const alt = "The Dental Lounge — Dentist in Mirpur, AJK";
+export const alt = "The Dental Lounge, dentist in Mirpur AJK";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -13,9 +13,13 @@ import { breadcrumbSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Dental Services in Mirpur AJK | The Dental Lounge",
+  // Search Console, Aug–Nov 2026: 254 impressions, 0.8% CTR, position 6. The
+  // old description ran to 180 characters and was cut off before the phone
+  // number. Ten of the twelve service pages show a typical price (cosmetic
+  // and children's dentistry do not), so the title can mention prices.
+  title: "Dental Treatments & Prices in Mirpur AJK | The Dental Lounge",
   description:
-    "All dental treatments at The Dental Lounge, Fazal Chowk, New Mirpur City — root canals, implants, braces, crowns, dentures, scaling, whitening and check-ups. Call +92 345 308 1698.",
+    "Root canals, implants, braces, crowns, dentures, scaling and whitening at Fazal Chowk, New Mirpur City, with typical prices. Call +92 345 308 1698.",
   path: "/services",
 });
 
@@ -91,12 +95,12 @@ export default function ServicesPage() {
               <p className="mb-4 leading-relaxed text-muted-foreground">
                 We are in Sardar Plaza at Fazal Chowk, in the centre of New Mirpur City. If you
                 are coming from Kachehri Chowk or Allama Iqbal Road it is a few minutes; the
-                sectors — F-1, F-2, B-3, C-1 and D-2 — are all a short drive. Coming in on the
+                sectors (F-1, F-2, B-3, C-1 and D-2) are all a short drive. Coming in on the
                 Mirpur–Jhelum road past Mangla Dam, continue through to Fazal Chowk.
               </p>
               <p className="mb-4 leading-relaxed text-muted-foreground">
-                Parking is available at the plaza. If you are travelling from further out —
-                Dadyal, Chakswari, Khari Sharif, Islamgarh, Bhimber or Kotli — call ahead on{" "}
+                Parking is available at the plaza. If you are travelling from further out
+                (Dadyal, Chakswari, Khari Sharif, Islamgarh, Bhimber or Kotli), call ahead on{" "}
                 <a href={TEL_HREF} className="font-medium text-primary underline underline-offset-2 hover:decoration-2">
                   {BUSINESS.phoneIntlDisplay}
                 </a>{" "}

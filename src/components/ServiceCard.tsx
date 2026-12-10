@@ -73,7 +73,10 @@ export default function ServiceCard({
                   <span className="tabular-nums">
                     PKR {pkr(service.price.low)}–{pkr(service.price.high)}
                   </span>{" "}
-                  <span className="text-muted-foreground">typical in Pakistan</span>
+                  <span className="text-muted-foreground">
+                    {service.price.unit ? `${service.price.unit}, ` : ""}
+                    {service.price.source === "clinic" ? "our price" : "typical in Pakistan"}
+                  </span>
                 </dd>
               </div>
             )}

@@ -116,7 +116,7 @@ const Hero = () => (
             <p className="text-sm font-semibold text-foreground">{PRACTITIONER.name}</p>
             <p className="text-xs text-muted-foreground">
               {PRACTITIONER.jobTitle}
-              {PRACTITIONER.degree ? `, ${PRACTITIONER.degree}` : ""}
+              {`, ${PRACTITIONER.postNominals}`}
             </p>
           </div>
         </div>

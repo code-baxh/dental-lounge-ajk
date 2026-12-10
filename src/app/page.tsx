@@ -13,7 +13,7 @@ import AreasServed from "@/components/AreasServed";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, graph } from "@/lib/schema";
-import { ADDRESS_ONE_LINE, BUSINESS, GOOGLE_REVIEWS } from "@/lib/site";
+import { ADDRESS_ONE_LINE, BUSINESS, GOOGLE_REVIEWS, PRACTITIONER } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -59,11 +59,11 @@ const HOME_FAQS = [
     // Targets "best dentist in mirpur ajk", the site's top query. Answered as
     // a checklist a patient can apply to any clinic, not as a claim.
     q: "How do I choose the best dentist in Mirpur, AJK?",
-    a: "Check four things at any clinic, ours included. Ask for the dentist's PMDC registration number and look it up on the Pakistan Medical and Dental Council register. Ask how instruments are sterilised; they should be autoclaved between patients. Expect a written treatment plan with the cost before anything starts. And read recent Google reviews from real patients rather than testimonials on a clinic's own website.",
+    a: `Check four things at any clinic, ours included. Ask for the dentist's PMDC registration number and look it up on the Pakistan Medical and Dental Council register (${PRACTITIONER.name}'s is ${PRACTITIONER.pmdcNumber}). Ask how instruments are sterilised; they should be autoclaved between patients. Expect a written treatment plan with the cost before anything starts. And read recent Google reviews from real patients rather than testimonials on a clinic's own website.`,
   },
   {
     q: "Who is the dentist at The Dental Lounge?",
-    a: "Dr. Jalal Aslam, a dental surgeon trained at the Institute of Dentistry, CMH Lahore Medical College. He treats every patient personally.",
+    a: "Dr. Jalal Aslam (BDS, RDS), who founded the clinic. He trained at the Institute of Dentistry, CMH Lahore Medical College, is certified in advanced endodontics and aesthetic restorative care, and treats every patient personally.",
   },
   {
     q: "Is The Dental Lounge Mirpur any good? What do patients say?",

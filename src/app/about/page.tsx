@@ -9,15 +9,15 @@ import LocationCTA from "@/components/LocationCTA";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AreasServed from "@/components/AreasServed";
 import JsonLd from "@/components/JsonLd";
-import { ADDRESS_ONE_LINE, BUSINESS, PRACTITIONER } from "@/lib/site";
-import { breadcrumbSchema, graph } from "@/lib/schema";
+import { ADDRESS_ONE_LINE, BUSINESS, PRACTITIONER, SITE_URL } from "@/lib/site";
+import { breadcrumbSchema, graph, personRef } from "@/lib/schema";
 import drJalal from "../../../public/jalal.jpeg";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dr. Jalal Aslam — Dentist in Mirpur AJK | The Dental Lounge",
   description:
-    "Meet Dr. Jalal Aslam, dental surgeon at The Dental Lounge, Fazal Chowk, New Mirpur City. Trained at the Institute of Dentistry, CMH Lahore. Call +92 345 308 1698.",
+    "Dr. Jalal Aslam (BDS, RDS), founder of The Dental Lounge, Mirpur AJK. Trained at CMH Lahore, certified in endodontics and aesthetic restorative care.",
   path: "/about",
 });
 
@@ -40,7 +40,7 @@ const values = [
   {
     icon: Award,
     title: "Honest Advice",
-    description: "We tell you what a tooth actually needs — including when the answer is that it needs nothing yet.",
+    description: "We tell you what a tooth actually needs, including when the answer is that it needs nothing yet.",
   },
   {
     icon: Users,
@@ -53,7 +53,16 @@ export default function About() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <JsonLd data={graph(breadcrumbSchema(trail))} />
+      <JsonLd
+        data={graph(breadcrumbSchema(trail), {
+          // Ties this URL to the Person node the layout emits, so the page
+          // is read as the profile of Dr. Jalal rather than a generic about page.
+          "@type": "ProfilePage",
+          url: `${SITE_URL}/about`,
+          name: `${PRACTITIONER.name}, Dentist in Mirpur AJK`,
+          mainEntity: personRef(),
+        })}
+      />
 
       <main id="main" className="flex-1">
         <Breadcrumbs trail={trail} />
@@ -63,14 +72,19 @@ export default function About() {
             <div className="mx-auto max-w-3xl text-center">
               {/* text-balance evens the line lengths; nowrap keeps the place
                   name whole, so "AJK" is never stranded on its own line. */}
+              {/* Search Console, Aug–Nov 2026: the clinic's own dentist ranked
+                  only 8–11 for "dr jalal dentist", "jalal dental clinic" and
+                  "aslam jalal". The heading carried the clinic's name and his
+                  only appeared in an h2; it now leads with him. */}
               <h1 className="mb-6 text-balance font-display text-3xl font-bold text-foreground md:text-5xl">
-                About The Dental Lounge,{" "}
+                {PRACTITIONER.name}, Dentist in{" "}
                 <span className="whitespace-nowrap text-primary">Mirpur AJK</span>
               </h1>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                A modern dental clinic at Sardar Plaza, Fazal Chowk in New Mirpur City, Azad
-                Kashmir — built to bring current clinical standards to the families of Mirpur
-                District without the trip to Islamabad or Lahore.
+                {PRACTITIONER.name} ({PRACTITIONER.postNominals}) founded The Dental Lounge at Sardar
+                Plaza, Fazal Chowk in New Mirpur City, Azad Kashmir, so families in Mirpur District
+                could have root canals, implants and braces done here, without the trip to Islamabad
+                or Lahore.
               </p>
             </div>
           </div>
@@ -95,9 +109,11 @@ export default function About() {
                   <h2 className="mb-2 font-display text-3xl font-bold text-foreground">
                     Meet {PRACTITIONER.name}
                   </h2>
-                  <p className="mb-5 text-sm font-medium uppercase tracking-wide text-primary">
-                    {PRACTITIONER.jobTitle}
-                    {PRACTITIONER.degree ? ` · ${PRACTITIONER.degree}` : ""}
+                  <p className="mb-1 text-sm font-medium uppercase tracking-wide text-primary">
+                    Founder &amp; {PRACTITIONER.jobTitle}
+                  </p>
+                  <p className="mb-5 text-sm font-medium text-muted-foreground">
+                    {PRACTITIONER.credentialLine}
                   </p>
 
                   <div className="mb-6 space-y-3 rounded-xl border border-border bg-card p-5">
@@ -106,6 +122,19 @@ export default function About() {
                       <div>
                         <p className="text-sm font-semibold text-foreground">Qualified at</p>
                         <p className="text-sm text-muted-foreground">{PRACTITIONER.alumniOf}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Award className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">Certified in</p>
+                        <ul className="text-sm text-muted-foreground">
+                          {PRACTITIONER.certifications.map((c) => (
+                            <li key={c.short}>
+                              {c.about} ({c.short})
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                     {PRACTITIONER.pmdcNumber && (
@@ -130,23 +159,14 @@ export default function About() {
                     </div>
                   </div>
 
+                  {/* The clinic's own bio, verbatim (lib/site.ts). The paragraph
+                      after it was first person; it is now third person to match. */}
+                  <p className="mb-4 leading-relaxed text-muted-foreground">{PRACTITIONER.bio}</p>
                   <p className="mb-4 leading-relaxed text-muted-foreground">
-                    {/* TODO(clinic): Dr. Jalal should rewrite this in his own words, with
-                        the year he qualified, how long he has practised and why he set up
-                        in Mirpur. First-hand detail like that is the strongest experience
-                        signal a medical page can carry; this text only removes the stock
-                        phrases the previous version was built from. */}
-                    I am Dr. Jalal Aslam, a dental surgeon practising at Fazal Chowk in New
-                    Mirpur City. I trained at the Institute of Dentistry, CMH Lahore Medical
-                    College. I set up The Dental Lounge so that people in this district could
-                    have root canals, implants and braces done properly here, without travelling
-                    to Islamabad or Lahore for them.
-                  </p>
-                  <p className="mb-4 leading-relaxed text-muted-foreground">
-                    A lot of people put off the dentist because of one bad experience. I work at
-                    your pace, make sure the tooth is fully numb before starting, and explain each
-                    step before I do it. You will always be told what is wrong, what the options
-                    are, what each one costs, and what happens if you do nothing.
+                    A lot of people put off the dentist because of one bad experience. Dr. Jalal works
+                    at your pace, makes sure the tooth is fully numb before starting, and explains each
+                    step before doing it. You will always be told what is wrong, what the options are,
+                    what each one costs, and what happens if you do nothing.
                   </p>
                   <p className="leading-relaxed text-muted-foreground">
                     Consultations are available in Urdu, English and Pahari-Pothwari.
@@ -172,7 +192,7 @@ export default function About() {
                 <h2 className="mb-4 font-display text-2xl font-bold text-foreground">Our Mission</h2>
                 <p className="leading-relaxed text-muted-foreground">
                   To provide the Mirpur community with honest, high-quality dental care at a fair
-                  and clearly stated price — so that nobody puts off treatment because they do not
+                  and clearly stated price, so that nobody puts off treatment because they do not
                   know what it will cost.
                 </p>
               </div>
@@ -188,7 +208,7 @@ export default function About() {
                 Our Values
               </h2>
               <p className="mx-auto max-w-2xl text-muted-foreground">
-                The principles that guide everything we do at The Dental Lounge.
+                How we work at The Dental Lounge.
               </p>
             </div>
 

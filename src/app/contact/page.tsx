@@ -106,7 +106,7 @@ export default function Contact() {
               <div>
                 <h2 className="mb-6 font-display text-2xl font-bold text-foreground">Get in touch</h2>
                 <p className="mb-8 text-muted-foreground">
-                  Have a question or want to schedule an appointment? Reach out by phone, WhatsApp,
+                  Have a question or want to book an appointment? Call us, message us on WhatsApp,
                   or fill in the form. We usually reply within a few hours during opening times.
                 </p>
 
@@ -158,8 +158,8 @@ export default function Contact() {
                 </Button>
 
                 <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                  Please do not send detailed medical history or clinical photographs by WhatsApp —
-                  bring those to your appointment. For facial swelling, difficulty breathing or
+                  Please do not send detailed medical history or clinical photographs by WhatsApp.
+                  Bring those to your appointment. For facial swelling, difficulty breathing or
                   swallowing, or uncontrolled bleeding, go to the nearest hospital immediately.
                 </p>
               </div>
