@@ -51,7 +51,7 @@ const Header = () => {
                 missing intrinsic dimensions were causing layout shift site-wide. */}
             <Image
               src={logo}
-              alt="The Dental Lounge — dental clinic in Mirpur, AJK"
+              alt="The Dental Lounge, dental clinic in Mirpur, AJK"
               width={56}
               height={56}
               priority

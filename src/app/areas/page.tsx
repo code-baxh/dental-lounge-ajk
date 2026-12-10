@@ -54,8 +54,8 @@ export default function AreasPage() {
               </h1>
               <p className="mb-4 text-lg leading-relaxed text-muted-foreground">
                 The Dental Lounge is at Sardar Plaza, Fazal Chowk, in New Mirpur City. Mirpur is
-                the district hub, so patients travel in regularly from across Mirpur District —
-                Dadyal, Chakswari, Khari Sharif, Islamgarh, Jatlan and Mangla — and from the
+                the district hub, so patients travel in regularly from across Mirpur District
+                (Dadyal, Chakswari, Khari Sharif, Islamgarh, Jatlan and Mangla) and from the
                 neighbouring districts of Bhimber and Kotli.
               </p>
               <p className="text-lg leading-relaxed text-muted-foreground">
@@ -99,7 +99,7 @@ export default function AreasPage() {
                   Not on the list?
                 </h2>
                 <p className="leading-relaxed text-muted-foreground">
-                  These are simply the areas patients most often travel from — we see anyone who
+                  These are simply the areas patients most often travel from. We see anyone who
                   can get to the clinic. If you are elsewhere in Azad Kashmir or northern Punjab,
                   call {BUSINESS.phoneIntlDisplay} and we will tell you honestly whether the
                   journey is worth it for what you need.

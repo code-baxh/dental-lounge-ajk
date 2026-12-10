@@ -118,8 +118,8 @@ export default function PrivacyPolicy() {
                     Clinical records
                   </h2>
                   <p>
-                    Records created during treatment at the clinic — notes, X-rays, photographs and
-                    treatment plans — are kept confidentially as part of standard dental practice
+                    Records created during treatment at the clinic (notes, X-rays, photographs and
+                    treatment plans) are kept confidentially as part of standard dental practice
                     and are only accessed by the treating clinician and clinic staff. They are not
                     connected to this website.
                   </p>

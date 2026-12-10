@@ -144,6 +144,26 @@ function Block({ block }: { block: GuideBlock }) {
           )}
         </figure>
       );
+    case "links":
+      return (
+        <nav aria-label={block.title} className="my-8 rounded-2xl border border-border bg-card p-6">
+          <p className="mb-3 font-display text-lg font-bold text-foreground">{block.title}</p>
+          <ul className="space-y-3">
+            {block.items.map((item) => (
+              <li key={item.href} className="leading-relaxed">
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-2 hover:decoration-2"
+                >
+                  {item.label}
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                </Link>
+                {item.note && <span className="block text-sm text-muted-foreground">{item.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      );
   }
 }
 
@@ -196,7 +216,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   <Link href="/about" className="font-medium text-primary underline underline-offset-2 hover:decoration-2">
                     {PRACTITIONER.name}
                   </Link>
-                  {PRACTITIONER.degree ? `, ${PRACTITIONER.degree}` : ""}
+                  {`, ${PRACTITIONER.postNominals}`}
                 </span>
                 <span>
                   Updated{" "}
@@ -256,7 +276,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                     medical disclaimer
                   </Link>
                   . For advice about your own teeth, book an appointment at The Dental Lounge,{" "}
-                  {BUSINESS.street}, {BUSINESS.locality} — open {BUSINESS.openingHours.human}.
+                  {BUSINESS.street}, {BUSINESS.locality}. Open {BUSINESS.openingHours.human}.
                 </p>
               </aside>
 

@@ -47,7 +47,7 @@ export default function Terms() {
                 </h2>
                 <p className="leading-relaxed text-muted-foreground">
                   The information on this website is general dental health information. It is
-                  written to help you understand common treatments and what they involve — it is
+                  written to help you understand common treatments and what they involve. It is
                   not a diagnosis, and it is not a treatment plan for your mouth. No website can
                   substitute for an examination.
                 </p>
@@ -119,7 +119,7 @@ export default function Terms() {
                     We use WhatsApp for appointment coordination because it is what most patients
                     here prefer. It is not a secure clinical channel. Please do not send detailed
                     medical history, identity documents, or clinical photographs through it, and do
-                    not rely on it for anything urgent — call the clinic instead.
+                    not rely on it for anything urgent. Call the clinic instead.
                   </p>
                 </section>
 

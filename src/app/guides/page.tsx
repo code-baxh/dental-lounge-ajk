@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Dental Health Guides | The Dental Lounge Mirpur",
   description:
-    "Practical dental health guides from The Dental Lounge, Mirpur AJK — treatment costs in Pakistan, planning treatment during a visit from the UK, dental emergencies, and the risks of paan and chhaliya.",
+    "Practical dental health guides from The Dental Lounge, Mirpur AJK: treatment costs in Pakistan, planning treatment during a visit from the UK, dental emergencies, and the risks of paan and chhaliya.",
   path: "/guides",
 });
 
@@ -32,7 +32,7 @@ export default function GuidesPage() {
       <JsonLd
         data={graph(breadcrumbSchema(trail), {
           "@type": "Blog",
-          name: "Dental health guides — The Dental Lounge, Mirpur AJK",
+          name: "Dental health guides from The Dental Lounge, Mirpur AJK",
           url: `${SITE_URL}/guides`,
           inLanguage: "en-PK",
           publisher: { "@id": `${SITE_URL}/#clinic` },
@@ -57,7 +57,7 @@ export default function GuidesPage() {
                 Dental Health <span className="text-primary">Guides</span>
               </h1>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                Straight answers to the questions patients in Mirpur actually ask — what treatment
+                Straight answers to the questions patients in Mirpur actually ask: what treatment
                 costs, how to plan it around a trip home from Britain, what to do in an emergency,
                 how to replace a missing tooth, whether to choose braces or aligners, and the risks
                 that matter most in this part of the world. Written and reviewed by{" "}
